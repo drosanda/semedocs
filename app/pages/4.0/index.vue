@@ -14,7 +14,6 @@
             <h1 class="is-size-1">Seme Framework <span>4</span></h1>
             <div class="badges">
               <img width="90" height="20" src='https://img.shields.io/badge/version-4.0.3-ed6f75' alt="version" />
-              <img width="90" height="20" src='https://travis-ci.com/drosanda/seme-framework.svg?branch=master' alt="build status" />
               <img width="90" height="20" src='https://img.shields.io/badge/lang-en-e9bd2e' alt="version" />
               <img width="90" height="20" src="https://codecov.io/gh/drosanda/seme-framework/branch/master/graph/badge.svg?token=3WRW0SNO41" alt="code coverage" />
             </div>

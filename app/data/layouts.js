@@ -22,7 +22,7 @@ export default {
     search: true,
     analytics: true,
     nav: main,
-    footer: { copyright: `Copyright © 2014-2022. ${MADE_EN}`, updated: 'Last updated on March 8, 2022', links: true }
+    footer: { copyright: `Copyright © 2014-2026. ${MADE_EN}`, updated: 'Last updated on December 21, 2026', links: true }
   },
   'v4.0': {
     title: `Seme Framework v${latest} Documentation`,
@@ -32,7 +32,7 @@ export default {
     search: true,
     analytics: true,
     nav: v4Nav('/4.0'),
-    footer: { copyright: `Copyright © 2014-2024. ${MADE_EN}`, updated: 'Last updated on Jan 12, 2024', links: true }
+    footer: { copyright: `Copyright © 2014-2026. ${MADE_EN}`, updated: 'Last updated on December 21, 2026', links: true }
   },
   id: {
     title: 'Seme Framework 4 Bahasa Indonesia',
@@ -42,7 +42,7 @@ export default {
     search: true,
     analytics: true,
     nav: idNav('/id'),
-    footer: { copyright: `Copyright © 2014-2024. ${MADE_ID}`, updated: 'Terakhir Diperbarui 12 Juni 2024', links: true }
+    footer: { copyright: `Copyright © 2014-2026. ${MADE_ID}`, updated: 'Terakhir Diperbarui 21 Desember 2026', links: true }
   },
   issue: {
     title: 'Seme Framework Troubleshooting',
