@@ -51,7 +51,7 @@
 
             <div class="nav-bottom">
               <div class="nav-bottom-left">
-                <nuxt-link to="/4.0/controller/setKeyword/" class="btn">
+                <nuxt-link to="/4.0/controller/setkeyword/" class="btn">
                   <i class="fa fa-chevron-left"></i>
                   setKeyword
                 </nuxt-link>

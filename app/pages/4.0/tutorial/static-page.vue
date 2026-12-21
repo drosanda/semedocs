@@ -165,7 +165,7 @@ class Blog extends \SENE_Controller
 &lt;/head&gt;
                 </MacWindowCodeSnippet>
 
-            <p>The head.php file will wrap all html codes under <head></head> tag. This file will be also loaded in single_column.php layout using this code `&#x3C;?php $this->getThemeElement("page/html/head",$__forward); ?>`. Then, the other file that we will create at app/view/front/page/footer.php and add the following code:</p>
+            <p>The head.php file will wrap all html codes under &lt;head&gt;&lt;/head&gt; tag. This file will be also loaded in single_column.php layout using this code `&#x3C;?php $this->getThemeElement("page/html/head",$__forward); ?>`. Then, the other file that we will create at app/view/front/page/footer.php and add the following code:</p>
             <MacWindowCodeSnippet lang="html">&lt;footer class=&quot;clearfix&quot;&gt;
 &#x9;&lt;div class=&quot;pull-right&quot;&gt;
 &#x9;&#x9;Made with &lt;i class=&quot;fa fa-heart text-danger&quot;&gt;&lt;/i&gt; by &lt;a href=&quot;https://cenah.co.id&quot; target=&quot;_blank&quot;&gt;cenah.co.id&lt;/a&gt;. 

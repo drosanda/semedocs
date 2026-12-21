@@ -16,8 +16,11 @@ yarn dev               # dev server on http://localhost:3001
 yarn build             # production build
 yarn start             # serve production build (node .output/server/index.mjs)
 yarn generate          # static export
+yarn lint              # ESLint (needs `nuxt prepare`, run by postinstall)
+yarn test:unit         # Vitest: nav data and internal links point at real pages
+yarn test:e2e          # Playwright against a production build on :3001
 ```
-There is no test or lint script. Verify changes by running `yarn dev` (or `yarn build`) and loading the affected pages.
+CI (`.github/workflows/ci.yml`) runs all three on every pull request to `master`; a push to `master` runs them again and then deploys (`deploy.yml`, server setup in `deploy/README-deploy.md`). Page URLs are lowercase: file names must match the sidebar links, because the server is case-sensitive.
 
 ## Structure
 Sources live in `app/` (Nuxt 4 layout); static files are in `public/`.

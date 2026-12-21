@@ -326,11 +326,11 @@
 
                             if (!empty($start_date) && !empty($end_date)) {
                                 $this->db->where_as("$this->table_alias.cdate", '"' . $start_date . ' 00:00:00"', 'AND', '>=');
-                                $this->db->where_as("$this->table_alias.cdate", '"' . $end_date . ' 23:59:59"', 'AND', '<=');
+                                $this->db->where_as("$this->table_alias.cdate", '"' . $end_date . ' 23:59:59"', 'AND', '&lt;=');
                             } elseif (!empty($start_date)) {
                                 $this->db->where_as("$this->table_alias.cdate", '"' . $start_date . ' 00:00:00"', 'AND', '>=');
                             } elseif (!empty($end_date)) {
-                                $this->db->where_as("$this->table_alias.cdate", '"' . $end_date . ' 23:59:59"', 'AND', '<=');
+                                $this->db->where_as("$this->table_alias.cdate", '"' . $end_date . ' 23:59:59"', 'AND', '&lt;=');
                             }
 
                             return $this->db->get("object", 0);

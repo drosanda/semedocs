@@ -99,7 +99,7 @@
           <h3 id="aturan_penamaan">Aturan Penamaan</h3>
           <p>
             Ada beberapa aturan untuk penamaan kelas model. Namun biasanya, 1 kelas model merepresentasikan 1 tabel pada sistem database.
-            Nama kelas dan nama file harus identik tapi tidak harus sama dalam kapitalisasi huruf (<em>lowercase</em> &amp <em>uppercase</em>).
+            Nama kelas dan nama file harus identik tapi tidak harus sama dalam kapitalisasi huruf (<em>lowercase</em> &amp; <em>uppercase</em>).
             Aturan penamaan ini dibuat supaya kegunaan, nama file dan kelas model tidak ambigu.
           </p>
 

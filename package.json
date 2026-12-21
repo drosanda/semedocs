@@ -7,7 +7,11 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "start": "node .output/server/index.mjs",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test"
   },
   "description": "Seme Framework Documentation",
   "repository": {
@@ -34,5 +38,12 @@
   },
   "engines": {
     "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+  },
+  "devDependencies": {
+    "@nuxt/eslint": "^1.17.0",
+    "@playwright/test": "^1.66.1",
+    "eslint": "^10.17.0",
+    "typescript": "~6.0.0",
+    "vitest": "^5.1.2"
   }
 }

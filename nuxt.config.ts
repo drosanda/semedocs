@@ -1,7 +1,6 @@
 // Nuxt 4 configuration. `.env` is loaded by Nuxt itself.
 const port = process.env.PORT || '3001'
 const local = `http://localhost:${port}`
-const baseUrl = process.env.BASE_URL || local
 const originUrl = process.env.ORIGIN_URL || local
 const cdnUrl = process.env.CDN_URL || local
 const gaId = process.env.GOOGLE_ANALYTICS_ID || ''
@@ -12,7 +11,7 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   ssr: true,
 
-  modules: ['@nuxtjs/sitemap', 'nuxt-gtag'],
+  modules: ['@nuxtjs/sitemap', 'nuxt-gtag', '@nuxt/eslint'],
 
   css: ['~/assets/css/main.css', 'highlight.js/styles/obsidian.css'],
 

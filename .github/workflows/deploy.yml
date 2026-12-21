@@ -1,0 +1,114 @@
+name: Deploy
+
+# Every push to master (a merged PR or a direct commit) runs lint, unit tests and the Playwright
+# tests; only if they pass is the SSR build uploaded to production and restarted.
+# Server setup (one time): deploy/README-deploy.md
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+# Never run two deploys at once, and never cancel one halfway.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - run: yarn lint
+      - run: yarn test:unit
+      - run: npx playwright install --with-deps chromium
+      # playwright.config.ts builds and starts the production server itself
+      - run: yarn test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+          if-no-files-found: ignore
+
+  deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      REMOTE_DIR: sites/semedocs
+      # Production URLs are baked in at build time. Set them under
+      # Settings > Secrets and variables > Actions > Variables.
+      BASE_URL: ${{ vars.BASE_URL }}
+      CDN_URL: ${{ vars.CDN_URL }}
+      ORIGIN_URL: ${{ vars.ORIGIN_URL }}
+      GOOGLE_ANALYTICS_ID: ${{ vars.GOOGLE_ANALYTICS_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check production URLs
+        run: |
+          for v in BASE_URL CDN_URL ORIGIN_URL; do
+            val="${!v}"
+            case "$val" in
+              ""|*localhost*|*127.0.0.1*)
+                echo "::error::Repository variable $v is empty or points to localhost"; exit 1 ;;
+            esac
+          done
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - run: yarn build
+      - name: Check build output
+        run: test -f .output/server/index.mjs
+
+      - name: Prepare SSH
+        env:
+          SSH_KEY: ${{ secrets.SSH_KEY_PRODUCTION }}
+          SSH_HOST: ${{ secrets.SSH_HOST_PRODUCTION }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS_PRODUCTION }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          if [ -n "$SSH_KNOWN_HOSTS" ]; then
+            printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          else
+            echo "::warning::SSH_KNOWN_HOSTS_PRODUCTION is not set; trusting the host key seen now (TOFU)"
+            ssh-keyscan -T 10 -H "$SSH_HOST" > ~/.ssh/known_hosts
+          fi
+
+      # REMOTE_DIR is relative to the deploy user's home directory.
+      - name: Upload release
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST_PRODUCTION }}
+          SSH_USER: ${{ secrets.SSH_USER_PRODUCTION }}
+        run: |
+          release="$(date -u +%Y%m%d-%H%M%S)-${GITHUB_SHA::7}"
+          echo "RELEASE=$release" >> "$GITHUB_ENV"
+          ssh_cmd="ssh -i $HOME/.ssh/id_deploy -o IdentitiesOnly=yes -o BatchMode=yes"
+          $ssh_cmd "$SSH_USER@$SSH_HOST" "mkdir -p '$REMOTE_DIR/releases/$release'"
+          rsync -az --delete -e "$ssh_cmd" .output/ "$SSH_USER@$SSH_HOST:$REMOTE_DIR/releases/$release/"
+          rsync -az -e "$ssh_cmd" deploy/run.sh "$SSH_USER@$SSH_HOST:$REMOTE_DIR/run.sh"
+
+      - name: Activate release (restart, health check, rollback on failure)
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST_PRODUCTION }}
+          SSH_USER: ${{ secrets.SSH_USER_PRODUCTION }}
+        run: |
+          ssh -i "$HOME/.ssh/id_deploy" -o IdentitiesOnly=yes -o BatchMode=yes \
+            "$SSH_USER@$SSH_HOST" "bash -s -- \"\$HOME/$REMOTE_DIR\" '$RELEASE'" < deploy/activate-release.sh

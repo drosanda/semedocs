@@ -208,7 +208,6 @@ definePageMeta({ layout: 'v4-0' })
         suffix: ' - Seme Framework 4',
         title: 'Download and Install',
         description: 'Learn more about how to download and install Seme Framework 4',
-        fr: '/img/first-run.png',
         breadcrumbs: [
           {
             url: process.env.BASE_URL || 'http://localhost:3001',

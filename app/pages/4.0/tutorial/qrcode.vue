@@ -131,7 +131,7 @@
                             die();
                         }
                         $id = (int) $id;
-                        if ($id <= 0) {
+                        if ($id &lt;= 0) {
                             $this->status = 1;
                             $this->message = 'Company ID is invalid';
                             $this->__json_out($data);
