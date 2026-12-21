@@ -32,6 +32,8 @@ Sources live in `app/` (Nuxt 4 layout); static files are in `public/`.
 - `app/components/MacWindowCodeSnippet.vue` / `HighlightCode.vue` - code block with Mac window frame / highlight.js renderer.
 - `app/plugins/legacy-head.ts` - makes the pages' Options-API `head()` and `jsonld()` work (translated to `useHead`). New pages can keep using them.
 - `nuxt.config.ts` - modules (`@nuxtjs/sitemap`, `nuxt-gtag`) and env wiring. `process.env.BASE_URL` etc. are inlined at build time via `vite.define`.
+- `tests/unit/` (Vitest) and `tests/e2e/` (Playwright); configs are `vitest.config.mjs`, `playwright.config.ts` and `eslint.config.mjs`.
+- `deploy/` - `run.sh`, `activate-release.sh` and `semedocs.service` used by `.github/workflows/deploy.yml`; setup notes in `deploy/README-deploy.md`.
 - `public/sw.js` - self-unregistering service worker that removes the old PWA worker from visitors' browsers. Keep it.
 
 ## Conventions
@@ -42,6 +44,8 @@ Sources live in `app/` (Nuxt 4 layout); static files are in `public/`.
 - **Images and assets:** put them in `public/` and reference by URL (`/img/...`), not `require()`. Use plain `<img>`, not `<amp-img>`.
 - **Install behind a corporate proxy:** use `NODE_OPTIONS=--use-system-ca yarn install` if a self-signed certificate error breaks it.
 - Keep versions consistent: docs for one Seme version must not link to or describe another version's behaviour unless explicitly comparing.
+- **Page URLs are lowercase.** A page file or sidebar link with capitals 404s on the Linux server; the unit tests catch this.
+- A new page must pass `yarn lint` and `yarn test:unit`; add an e2e test in `tests/e2e/` for new behaviour, not for every doc page.
 - Follow `.editorconfig` (indentation, line endings).
 - `@nuxt/content` and the markdown directory were removed; do not reintroduce them. Content lives in `.vue` pages.
 
@@ -53,5 +57,7 @@ Sources live in `app/` (Nuxt 4 layout); static files are in `public/`.
 - Don't add dependencies without a clear need.
 
 ## Git
+- Pushing to `master` deploys to production after CI passes (`deploy.yml`). Land changes through pull requests; every PR must pass lint, unit and e2e.
+- Deploy variables (`BASE_URL`, `CDN_URL`, `ORIGIN_URL`, `GOOGLE_ANALYTICS_ID`) and SSH secrets live in GitHub repository settings, never in the repo.
 - Commit messages use an uppercase type prefix, e.g. `FIX: ...`, `REFACTOR: ...`, `CHORE: ...`.
 - Default branch is `master`; work on feature branches.

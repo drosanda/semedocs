@@ -40,4 +40,4 @@ ls ~/sites/semedocs/releases            # last 5 kept
 # manual rollback
 ln -sfn ~/sites/semedocs/releases/<older> ~/sites/semedocs/current && systemctl --user restart semedocs
 ```
-The old `deploy.sh` (push + PM2 via `./semedocs.sh`) is not used by the workflow.
+The old PM2 setup (`deploy.sh`, `ecosystem.config.js`) was removed; deploys only go through the workflow.
