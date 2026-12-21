@@ -26,6 +26,16 @@
                 <li><DocLink to="/4.0/tutorial/xls-download-tutorial/">Creating and Downloading XLS</DocLink></li>
                 <li><DocLink to="/4.0/tutorial/qrcode/">How to Display QR Code</DocLink></li>
               </ul>
+              <h2>Basic Concepts</h2>
+              <p>These pages introduce the basic concepts behind the Seme Framework before you start the hands-on tutorials:</p>
+              <ul>
+                <li><DocLink to="/4.0/tutorial/basic-php/">PHP in a Nutshell</DocLink></li>
+                <li><DocLink to="/4.0/tutorial/basic-mvc/">Model-View-Controller (MVC) Basics</DocLink></li>
+                <li><DocLink to="/4.0/tutorial/basic-routing/">Routing Basics</DocLink></li>
+                <li><DocLink to="/4.0/tutorial/basic-static/">Creating and Navigating Between Static Pages</DocLink></li>
+                <li><DocLink to="/4.0/tutorial/basic-form/">Using HTML Forms and Processing Them</DocLink></li>
+                <li><DocLink to="/4.0/tutorial/send-email/">Sending Email</DocLink></li>
+              </ul>
               <p>Enjoy your exploration of the Seme Framework.</p>
 
   <div class="nav-bottom">

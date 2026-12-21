@@ -11,19 +11,19 @@
   <CodeSnippet src="4.0/model/composite_create/1" />
 
   <h3>Parameters</h3>
-  <p>composite_create method has 3 required parameters and will returned join composite object</p>
+  <p>The <code>composite_create</code> method has 3 required parameters and returns the current object (<code>$this->db</code>), which carries the key pair for <code>join_composite</code>.</p>
 
-  <h4>$table1_COLUMN_1</h4>
+  <h4>$table1_column</h4>
   <p>Column name for first table.</p>
 
-  <h4>$OPERATOR</h4>
+  <h4>$operator</h4>
   <p>Can contain a relational operator, such as:</p>
     <ul>
       <li><code>=</code></li>
       <li><code>&#x3C;&#x3E;</code></li>
     </ul>
 
-  <h4>$table2_COLUMN_1</h4>
+  <h4>$table2_column</h4>
   <p>Column name for second table.</p>
 
   <div class="message is-info">

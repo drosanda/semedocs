@@ -1,1 +1,1 @@
-setTitle(string $page_title): $this
+$this->setTitle(string $page_title): $this

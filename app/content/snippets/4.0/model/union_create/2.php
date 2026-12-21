@@ -32,7 +32,7 @@ class Blog_Model extends SENE_Model{
     $this->db->where('excerpt',$keyword,'or','like%',0,1);
     $this->db->union_create();
 
-    //2nd union
+    //3rd union
     $this->db->select('id');
     $this->db->select('title');
     $this->db->select('excerpt');

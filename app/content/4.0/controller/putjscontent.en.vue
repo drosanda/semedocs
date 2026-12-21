@@ -6,13 +6,13 @@
 
   <h2>Basic Usage</h2>
   <p>
-    Here is the basic usage of <code>putThemeContent</code> method from <DocLink to="/4.0/controller/#SENE_Controller">SENE_Controller <i class="fa fa-window-restore"></i></DocLink>.
+    Here is the basic usage of <code>putJsContent</code> method from <DocLink to="/4.0/controller/#SENE_Controller">SENE_Controller <i class="fa fa-window-restore"></i></DocLink>.
   </p>
   <CodeSnippet src="4.0/controller/putjscontent/1" />
 
   <h3>Parameter</h3>
   <p>
-    Metode ini memiliki 1 paremeter wajib yaitu $content_location.
+    This method has 1 required parameter, <code>$content_location</code>, and 1 optional parameter, <code>$data</code>. It returns the current controller object (<code>$this</code>).
   </p>
 
   <h4>$content_location</h4>

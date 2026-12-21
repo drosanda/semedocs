@@ -1,1 +1,1 @@
-$thiss->getJsContent(): void
+$this->getJsContent(): void

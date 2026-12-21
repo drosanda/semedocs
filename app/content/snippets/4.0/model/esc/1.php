@@ -1,1 +1,1 @@
-$this->db->esc(string $value): mixed
+$this->db->esc(mixed $val): mixed

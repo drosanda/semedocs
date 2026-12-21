@@ -16,15 +16,16 @@
     Metode ini membutuhkan 1 parameter wajib dan 1 parameter opsional.
   </p>
 
-  <h4>$content_location</h4>
+  <h4>$src</h4>
   <p>
-    Nilai dari <code>$content_location</code> dapat berupa sebuah string yang merujuk pada lokasi file dibawah terhadap direktori <code>app/view/THEME/</code>.
-    Nilai ini juga dapat berisi juga awalan untuk sub direktori sebelum lokasi file.
+    Nilai dari <code>$src</code> berupa string yang merujuk pada file JavaScript, misalnya sebuah URL.
+    Jika <code>$ext</code> bernilai <code>0</code>, tuliskan tanpa akhiran <code>.js</code>.
   </p>
 
-  <h4>$data</h4>
+  <h4>$ext</h4>
   <p>
-    Nilai dari <code>$data</code> dapat berupa <code>array</code> yang berisi 1 atau lebih pasang <em>array key value</em>.
+    Nilai dari <code>$ext</code> berupa integer. Isi dengan <code>1</code> untuk file eksternal, yang <code>$src</code>-nya harus menyertakan ekstensi.
+    Isi dengan <code>0</code> (bawaan) untuk file internal, yang <code>$src</code>-nya tidak perlu akhiran <code>.js</code>.
   </p>
 
   <h2>Contoh</h2>

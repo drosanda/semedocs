@@ -62,11 +62,12 @@ test('legacy /4.0 and /id URLs redirect (301) to /4.0/{en,id}', async ({ request
   }
 })
 
-test('4.0 pages missing in one language: fallback to English, or 404 for Indonesian-only pages', async ({ page }) => {
+test('4.0 pages missing in Indonesian fall back to English; formerly Indonesian-only pages exist in English', async ({ page }) => {
   await page.goto('/4.0/id/controller/geticon')
   await expect(page.locator('.content .notification')).toContainText('belum diterjemahkan')
-  expect((await page.goto('/4.0/en/tutorial/basic-mvc'))?.status()).toBe(404)
+  expect((await page.goto('/4.0/en/tutorial/basic-mvc'))?.status()).toBe(200)
   expect((await page.goto('/4.0/id/tutorial/basic-mvc'))?.status()).toBe(200)
+  expect((await page.goto('/4.0/en/tutorial/admin/login'))?.status()).toBe(200)
 })
 
 test('untranslated /3.2/id pages fall back to English with a notice and noindex', async ({ page }) => {

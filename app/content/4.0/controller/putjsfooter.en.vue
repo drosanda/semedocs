@@ -15,15 +15,16 @@
     This method has 1 required parameter and 1 optional parameter.
   </p>
 
-  <h4>$jsfile_location</h4>
+  <h4>$src</h4>
   <p>
-    The <code>$jsfile_location</code> value can be string that point to a javascript filename with its location prefix, like URL.
+    The <code>$src</code> value is a string that points to the JavaScript file, like a URL.
+    When <code>$ext</code> is <code>0</code>, write it without the <code>.js</code> suffix.
   </p>
 
-  <h4>$utype</h4>
+  <h4>$ext</h4>
   <p>
-    The <code>$utype</code> value can be an integer, if <code>false</code> or <code>0</code> its relative to current <code>BASE_URL</code>.
-    Otherwise, it will point to exact location that provide in the <code>$jsfile_location</code> value.
+    The <code>$ext</code> value is an integer. Use <code>1</code> for an external file, whose <code>$src</code> must include the extension.
+    Use <code>0</code> (default) for an internal file, whose <code>$src</code> does not need the <code>.js</code> suffix.
   </p>
 
   <h2>Example</h2>

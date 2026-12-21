@@ -1,1 +1,0 @@
-$this->getJsFooter(): string

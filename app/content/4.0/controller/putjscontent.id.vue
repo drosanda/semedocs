@@ -14,11 +14,11 @@
   <CodeSnippet src="4.0/controller/putjscontent/1" />
 
   <h3>Parameter</h3>
-  <p>Metode putJsContent miliki 2 parameter, yakni $js_location dan $data.</p>
+  <p>Metode putJsContent memiliki 2 parameter, yakni $content_location dan $data. Metode ini mengembalikan objek controller saat ini (<code>$this</code>).</p>
 
-  <h3>$js_location</h3>
+  <h4>$content_location</h4>
   <p>
-    Nilai dari $js_location diisi dengan alamat view js yang ada didalam file php, relatif dari lokasi tema yang digunakan.
+    Nilai dari <code>$content_location</code> diisi dengan alamat view js yang ada didalam file php, relatif dari lokasi tema yang digunakan.
   </p>
 
   <h4>$data</h4>

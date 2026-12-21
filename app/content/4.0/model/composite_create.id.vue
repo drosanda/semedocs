@@ -12,7 +12,7 @@
               <CodeSnippet src="4.0/model/composite_create/1" />
 
               <h3>Parameter</h3>
-              <p>Metode composite_create terdiri dari 3 parameter wajib dan akan mengembalikan compositeObject.</p>
+              <p>Metode composite_create terdiri dari 3 parameter wajib dan akan mengembalikan objek saat ini (<code>$this->db</code>) yang membawa pasangan kunci untuk <code>join_composite</code>.</p>
 
               <h4>$table1_column</h4>
               <p>Nama kolom pada tabel pertama yang akan dibuat composite-nya.</p>

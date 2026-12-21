@@ -26,6 +26,9 @@
     <code>Kunci array</code> dari isi parameter ini akan dipecah menjadi variabel biasa ketika dipanggil pada view.
   </p>
 
+  <h3>Nilai Kembalian</h3>
+  <p>Metode ini mengembalikan objek controller saat ini (<code>$this</code>), sehingga pemanggilannya dapat dirangkai.</p>
+
   <h2>Contoh</h2>
   <p>
     Berikut ini adalah contoh penggunaan metode putThemeContent.

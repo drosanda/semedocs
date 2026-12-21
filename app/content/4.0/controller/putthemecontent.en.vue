@@ -9,24 +9,20 @@
   <CodeSnippet src="4.0/controller/putthemecontent/1" />
   <h3>Parameters</h3>
   <p>
-    This method has required 1 parameter that is $view_file_path.
+    This method has required 1 parameter that is $content_location.
   </p>
-  <h4>$view_file_path</h4>
+  <h4>$content_location</h4>
   <p>
     Relative theme location filename without .php extension.
   </p>
 
-  <h4>$forwarded_data</h4>
+  <h4>$data</h4>
   <p>
     Associative array of data to pass to the view. This parameter was optional.
   </p>
 
   <h3>Return Value</h3>
-  <ul>
-    <li>Returns 0 on successful view injection</li>
-    <li>Returns instance of current class ($this) on failure</li>
-    <li>Triggers E_USER_ERROR if view file cannot be loaded</li>
-  </ul>
+  <p>Returns the current controller object (<code>$this</code>), so the calls can be chained.</p>
 
   <h3>Behavior</h3>
   <ul>
@@ -65,7 +61,7 @@
   <ul>
     <li>View files must have .php extension</li>
     <li>View paths are relative to the theme directory</li>
-    <li>Variables passed in $forwarded_data array become available in view scope</li>
+    <li>Variables passed in $data array become available in view scope</li>
     <li>Content is buffered and not immediately output</li>
     <li>Must call render method to display collected content</li>
   </ul>

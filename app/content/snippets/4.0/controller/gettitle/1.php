@@ -1,1 +1,1 @@
-getTitle(): string
+$this->getTitle(): string

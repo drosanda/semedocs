@@ -12,7 +12,7 @@ describes what is new or different. Branch `feature/refactor_version4`.
 | lines | 31.7k | 35.0k |
 | code snippets | 364 | 422 |
 
-- **112 pages exist in both trees, 20 only in English, 14 only in Indonesian**
+- **112 pages exist in both trees, 20 only in English, 14 only in Indonesian (these 14 got an English version in section 5)**
   (`tutorial/basic-*`, `tutorial/send-email`, `tutorial/admin/*`, `controller/view`, ...).
 - **Code snippets after matching them page by page** (ignoring whitespace):
   176 of the 422 Indonesian snippets are identical to the English one, 71 are the counterpart
@@ -101,9 +101,72 @@ files, `withLang`) and `tests/e2e/smoke.spec.ts` (301s for `/4.0` and `/id`, fal
 404, sitemap).
 
 ## 4. Follow-ups
-- Reconcile the snippet backlog (246 `*.id.*` files), starting with the 71 overrides.
+- Decide the open snippet questions listed in section 5.
 - Write Indonesian pages for the 20 English-only pages (or accept the fallback).
-- Write English pages for the 14 Indonesian-only pages (currently 404 under `/4.0/en`).
 - Rename numbered snippet ids to meaningful names when touching a page.
 - Phase 5 of the plan: `3.1` and `3.3`, then remove `legacy-head`, the unused layouts and the
   per-version `legacy` navs.
+
+## 5. Second round: English pages and snippet reconciliation
+
+### The 14 Indonesian-only pages now have an English version
+`tutorial/basic-php`, `basic-mvc`, `basic-routing`, `basic-static`, `basic-form`, `send-email`,
+`tutorial/admin/{introduction,login,perusahaan-master-data}`, `controller/view`,
+`view/{creating-template,redir_method}`, `view/theme-content/{index,js}`. Totals are now 146 English
+and 126 Indonesian pages; every Indonesian page has an English page (the 20 English-only pages
+still fall back to English for Indonesian visitors). `tutorial/index.en.vue` has a new "Basic
+Concepts" list linking to the basic-* pages. The pages were translated from the Indonesian text;
+please review them, in particular:
+- Code samples: comments and user-visible strings are English; identifiers the prose refers to
+  (`produk`, `perusahaan/masterdata`, `nama`/`kode`, enum values `Pusat`/`Cabang`) were kept.
+  If a snippet had Indonesian text, the English text is the shared file and the Indonesian original
+  stays as `<n>.id.<ext>`; if it had none, the shared file is used by both.
+- Bugs of the originals were left as they were: `echo anggota[$kunci]` (missing `$`) in
+  `basic-php` snippet 27, the `app/controlller/` and `app/controler/` typos in prose, `a_pengguna`
+  in a comment of `admin/perusahaan-master-data` snippet 4, and the `controller/view.id.vue` meta
+  title ("Metode putThemeContent") that looks copy-pasted.
+
+### The 71 overrides (`<n>.id.<ext>` next to a shared `<n>.<ext>`)
+38 were reconciled, and the Indonesian file was removed:
+- **Indonesian version became the shared one (12)**, because the English one was wrong:
+  `publicchar(...)` and `public $core_*`/`@public` in `login-register` (should be `varchar`, `var`),
+  the `where(` signature on the `where_as` page, the duplicated `$open_bracket` in `where`,
+  `update_as` optional-parameter notation, `esc(mixed $val)`, and the union comment numbering
+  (`1st, 2nd, 3rd, 4th` instead of `2nd, 2nd, 3nd`) on four union pages.
+- **English version kept (24)**, because the difference was comments, spacing, a namespace
+  backslash, a return-type notation (`$this` vs `controllerObject`) or a typo on the Indonesian
+  side (`select_as` was documented as `select`): `configuration/url/2`, `seme_email/2,4`, `cdn_url`,
+  `config/3`, `putjscontent/2`, `loadcss`, `constructor/2`, `delete/2`, `group_by/2`, `order_by/2`,
+  `composite_create/2`, `from/1`, `get_first/3`, `select_as/1`, `join/3`, `downloads/1-6`,
+  `update_as/2`, `esc/2`, `render/2`, `gettitle/3`. Indonesian pages now show the English comments there.
+- **Merged (2)**: `setTitle`/`getTitle` signatures now start with `$this->` like the other methods.
+- Typos fixed in two that stay as overrides: `$thiss->` (en `getJsContent`) and `$thi->` (id `putThemeContent`).
+
+33 stay as overrides on purpose, because the two pages teach with different examples that their
+prose refers to (`katalog/detail` routes, the Perusahaan QR-code tutorial, `cli/2` cron command,
+`from/2`, `get_first/2`, `where_as/2`, `insert_multi/3,4`, `select_as/2`, `query/2`,
+`putthemecontent/2-4`, `getjscontent/2`, `getjsready/3`, `view/theme/1`, `library/index/1`,
+`configuration/url/3`).
+
+**Decided by the maintainer** (from the Seme source), all applied and the Indonesian overrides removed:
+- `getJsReady()`, `getJsContent()` and `getJsFooter()` return `void`.
+- `putJsFooter(string $src[, int $ext=0]): $this` (`$ext` 1 = external URL with extension, 0 = internal
+  file without `.js`). Both pages' parameter sections were rewritten (the Indonesian one documented
+  `$content_location`/`$data`, the English one `$utype`).
+- `putJsContent` and `putThemeContent` take `$content_location[, array $data=array()]` and return
+  `$this`. The English `putThemeContent` page said "returns 0 on success", which was removed; the
+  English `putJsContent` page had copy-pasted `putThemeContent` text and an Indonesian sentence, fixed.
+- `union_select(string $col_name, string $alias)`: the alias is mandatory.
+- `composite_create(string $table1_column, string $operator, string $table2_column): $this->db`
+  returns the current object (prose of both languages updated; the English headings used upper-case names).
+
+### Current state of the snippet backlog
+`find app/content/snippets/4.0 -name '*.id.*'` lists 157 files: about 88 overrides (67 in `tutorial/`,
+mostly the localized tutorials) and 69 Indonesian-only snippets (mostly on pages where the two
+languages explain different examples).
+
+### Verification
+All 272 pages return 200 (146 + 126). Compared with the pre-refactor pages, the only differences
+are the snippets listed above (36 pages), the `Underconstruction` stubs, the interpolation fixes of
+section 3, and the new "Basic Concepts" list on the English tutorial index. Lint, unit and e2e
+tests pass (e2e now expects `/4.0/en/tutorial/basic-mvc` and `/4.0/en/tutorial/admin/login` to exist).
