@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+  <!-- load head.php file as partial html element -->
+  <?php $this->getThemeElement('layout/partials/head', $__forward) ?>
+  <body>
+    <!-- load navbar.php inside body before main content -->
+    <?php $this->getThemeElement('layout/partials/navbar', $__forward) ?>
+    
+    <?php $this->getThemeContent() ?>
+
+    <!-- jQuery, Bootstrap.js, jQuery plugins and Custom JS code -->
+    <?php $this->getJsFooter(); ?>
+
+    <!-- Load and execute javascript code used only in this page -->
+    <script>
+      $(document).ready(function(e){
+        <?php $this->getJsReady(); ?>
+      });
+      <?php $this->getJsContent(); ?>
+    </script>
+  </body>
+</html>

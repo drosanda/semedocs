@@ -5,7 +5,7 @@ export default withNuxt({
   ignores: ['app/content/snippets/', '.output/', 'test-results/', 'playwright-report/', 'deploy/', 'public/']
 }, {
   // Pages are hand-written docs; the formatting rules would only add noise.
-  files: ['app/pages/**/*.vue'],
+  files: ['app/pages/**/*.vue', 'app/content/**/*.vue'],
   rules: {
     'vue/html-self-closing': 'off',
     'vue/first-attribute-linebreak': 'off',

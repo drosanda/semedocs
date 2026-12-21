@@ -7,7 +7,7 @@ export const langs = [
 ]
 
 // Versions already moved to /<version>/<lang>/... (see docs/pilot-3.2-multilang.md).
-export const multilangVersions = ['3.2']
+export const multilangVersions = ['3.2', '4.0']
 
 // "/3.2/controller/#x" -> "/3.2/<lang>/controller/#x" for versions in multilangVersions.
 const prefix = new RegExp(`^/(${multilangVersions.map((v) => v.replace(/\./g, '\\.')).join('|')})(?=[/#?]|$)`)

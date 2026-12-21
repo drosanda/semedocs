@@ -1,0 +1,6 @@
+app/
+└── view/
+ └── [THEME_NAME]/
+  ├──  ...
+  ├──  theme.json
+  └──  ...

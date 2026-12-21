@@ -1,0 +1,1 @@
+getShortcutIcon(): string

@@ -1,0 +1,87 @@
+<div id="page-content">
+  <!-- Static Layout Header -->
+  <div class="content-header">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="btn-group">
+          <a id="aback" href="<?=base_url_admin('perusahaan/masterdata/')?>" class="btn btn-default"><i class="fa fa-chevron-left"></i> Back </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ul class="breadcrumb breadcrumb-top">
+    <li>Admin</li>
+    <li>Company</li>
+    <li><a href="<?=base_url_admin("perusahaan/masterdata/")?>">Master Data</a></li>
+    <li>Edit #<?=$acm->id?></li>
+  </ul>
+  <!-- END Static Layout Header -->
+
+  <!-- Content -->
+  <div class="block full">
+    <div class="block-title">
+      <h4><strong>Edit Data Form</strong></h4>
+    </div>
+
+    <form id="form_edit" action="<?=base_url_admin()?>" method="post" enctype="multipart/form-data" class="form-bordered form-horizontal" onsubmit="return false;">
+    <div class="form-group">
+        <div class="col-lg-1 col-md-3 col-sm-4">
+          <label for="ieutype" class="control-label">Type *</label>
+          <select id="ieutype" class="form-control" name="utype" required>
+            <option value="">-- Select --</option>
+            <?php $this->getThemeElement('perusahaan/masterdata/_option_utype', $__forward); ?>
+          </select>
+        </div>
+        <div class="col-lg-1 col-md-3 col-sm-4">
+          <label for="ieis_active" class="control-label">Active?</label>
+          <select id="ieis_active" class="form-control" name="is_active" >
+            <option value="1">Yes</option>
+            <option value="0">No</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <div class="col-lg-1 col-md-3 col-sm-4">
+          <label for="iekode" class="control-label">Code</label>
+          <input id="iekode" class="form-control" name="kode" placeholder="Company Code" minlength="1" maxlength="16" required />
+        </div>
+        <div class="col-lg-11 col-md-9 col-sm-8">
+          <label for="ienama" class="control-label">Name *</label>
+          <input id="ienama" class="form-control" name="nama" placeholder="Company Name / Branch Code" required/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="col-lg-3 col-md-6 col-sm-6">
+          <label for="ienegara" class="control-label">Country *</label>
+          <input id="ienegara" class="form-control" name="negara" placeholder="Country" required />
+        </div>
+        <div class="col-lg-3 col-md-6 col-sm-6">
+          <label for="ieprovinsi" class="control-label">Province *</label>
+          <input id="ieprovinsi" class="form-control" name="provinsi" placeholder="Province" required />
+        </div>
+        <div class="col-lg-3 col-md-6 col-sm-6">
+          <label for="iekabkota" class="control-label">Regency / City</label>
+          <input id="iekabkota" class="form-control" name="kabkota" placeholder="Regency / City" required />
+        </div>
+        <div class="col-lg-3 col-md-6 col-sm-6">
+          <label for="iekecamatan" class="control-label">District</label>
+          <input id="iekecamatan" class="form-control" name="kecamatan" placeholder="District" required />
+        </div>
+        <div class="col-lg-3 col-md-6 col-sm-6">
+          <label for="iedesakel" class="control-label">Village / Sub-district</label>
+          <input id="iedesakel" class="form-control" name="desakel" placeholder="Village / Sub-district" required />
+        </div>
+      </div>
+
+      <div class="form-group form-actions">
+        <div class="col-xs-12 text-right">
+          <div class="btn-group pull-right">
+            <?php $this->getThemeElement('page/component/simpan_perubahan_button', $__forward); ?>
+          </div>
+        </div>
+      </div>
+
+    </form>
+  </div>
+</div>

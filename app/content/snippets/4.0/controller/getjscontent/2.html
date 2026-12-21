@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html class="no-js" lang="id">
+  <?php $this->getThemeElement('page/html/head',$__forward); ?>
+  <body class="preloader-active">
+    <?php $this->getThemeElement('page/html/header',$__forward); ?>
+    <?php $this->getThemeContent(); ?>
+    <?php $this->putJsContent('page/html/footjs',$__forward); ?>
+
+    <!-- jQuery, Bootstrap.js, jQuery plugins and Custom JS code -->
+    <?php $this->getJsFooter(); ?>
+
+    <!-- Load and execute javascript code used only in this page -->
+    <script>
+      $(document).ready(function(e){
+        <?php $this->getJsReady(); ?>
+      });
+      <?php $this->getJsContent(); ?>
+    </script>
+  </body>
+</html>

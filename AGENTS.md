@@ -25,8 +25,8 @@ CI (`.github/workflows/ci.yml`) runs all three on every pull request to `master`
 ## Structure
 Sources live in `app/` (Nuxt 4 layout); static files are in `public/`.
 
-- `app/pages/<version>/` - docs per Seme version (`3.0`-`4.0`); `app/pages/id/` is the Indonesian docs; `app/pages/issue/` for issues. **Seme 3.2 is the exception**: its content lives in `app/content/3.2/` and is served at `/3.2/<lang>/<page>` (see below).
-- `app/content/<version>/<path>.<lang>.vue` - prose + `meta` of a multilingual version; `app/content/snippets/<version>/<path>/<n>.<ext>` - shared code samples. Rendered by `pages/<version>/<lang>/[...slug].vue` through `useDocPage()` and `DocPage`. Only `3.2` so far (`data/i18n.js`).
+- `app/pages/<version>/` - docs per Seme version (`3.0`-`4.0`); `app/pages/id/` is the Indonesian docs; `app/pages/issue/` for issues. **Seme 3.2 and 4.0 (English and Indonesian) are the exception**: their content lives in `app/content/<version>/` and is served at `/<version>/<lang>/<page>` (see below). `app/pages/4.0/` and `app/pages/id/` only hold redirects.
+- `app/content/<version>/<path>.<lang>.vue` - prose + `meta` of a multilingual version; `app/content/snippets/<version>/<path>/<n>.<ext>` - shared code samples. Rendered by `pages/<version>/<lang>/[...slug].vue` through `useDocPage()` and `DocPage`. Versions served this way are listed in `data/i18n.js` (`3.2`, `4.0`).
 - `app/layouts/*.vue` - tiny wrappers that render `<DocLayout name="..."><slot /></DocLayout>`. Pages select one with `definePageMeta({ layout: 'v4-0' })` in a `<script setup>` block. Layout file names use dashes (`v4-0`), while keys in `data/layouts.js` keep the dot (`v4.0`).
 - `app/components/DocLayout.vue` - shared page shell (sidebar, footer, head/meta). Per-layout settings are in `app/data/layouts.js`.
 - `app/data/nav/*.js` - sidebar menus as data; `app/data/versions.js` holds the release number and shared "Versions" menu.
@@ -38,11 +38,13 @@ Sources live in `app/` (Nuxt 4 layout); static files are in `public/`.
 - `public/sw.js` - self-unregistering service worker that removes the old PWA worker from visitors' browsers. Keep it.
 
 ## Multilingual docs (refactor in progress)
-Seme 3.2 is the pilot of the `/<version>/<lang>/<page>` structure with shared code snippets
-(`docs/pilot-3.2-multilang.md`); the full plan for the other versions is `docs/refactor-plan.md`.
-- **3.2 page:** edit `app/content/3.2/<path>.en.vue`. Prose and `export const meta = { title, description }` only; no layout, breadcrumb, head or `<script setup>`. Link with `<DocLink to="/3.2/...">` (never hard-code `/en`), show code with `<CodeSnippet src="3.2/<path>/<n>" />` and keep the code in `app/content/snippets/3.2/...` (plain code, not HTML-escaped). Add the sidebar entry in `app/data/nav/legacy.js`.
-- **Translation:** add `<path>.id.vue` next to the English file. A language-specific code sample is `<n>.id.<ext>` beside the shared one. Missing translations fall back to English automatically.
-- **Other versions (`3.1`, `3.3`, `4.0`, `id`) are unchanged for now.** When changing a code sample there, update the same sample in the matching `4.0` and `id` page (and `3.1`/`3.2` if it exists), and don't add pages that exist in only one of `4.0`/`id` without noting it in the PR.
+Seme 3.2 and 4.0 use the `/<version>/<lang>/<page>` structure with shared code snippets
+(`docs/pilot-3.2-multilang.md`, `docs/version4-multilang.md`); the plan for the remaining
+versions is `docs/refactor-plan.md`. Old URLs (`/3.2/x`, `/4.0/x`, `/id/x`) are 301 redirects.
+- **Page:** edit `app/content/<version>/<path>.<lang>.vue`. Prose and `export const meta = { title, description }` only (optional `name`, `suffix`); no layout, breadcrumb, head or `<script setup>`. Link with `<DocLink to="/4.0/...">` (never hard-code the language), show code with `<CodeSnippet src="4.0/<path>/<n>" />` and keep the code in `app/content/snippets/<version>/...` (plain code, not HTML-escaped). Add the sidebar entry in `app/data/nav/` (`legacy.js` for 3.2, `v4.js` English and `id.js` Indonesian for 4.0).
+- **Translation:** add the same page in the other language. A page that exists in one language only is fine: English falls back for Indonesian visitors (with a notice); an Indonesian-only page is a 404 under `/en`.
+- **Code samples:** write the sample once in the shared snippet. Only add `<n>.id.<ext>` when the Indonesian page really needs different code, and try to remove existing ones (`find app/content/snippets -name '*.id.*'`).
+- **Other versions (`3.1`, `3.3`, `3.0`) are unchanged for now.** When changing a code sample there, update the same sample in the matching `3.2`/`4.0` snippet if it exists, and don't add pages that exist in only one of `en`/`id` without noting it in the PR.
 
 ## Conventions
 - **New doc page:** add the `.vue` file under the right `pages/<version>/` folder, set the matching `layout`, and add a sidebar entry in the matching `app/data/nav/` file. Otherwise the page is unreachable from the menu.
@@ -55,7 +57,7 @@ Seme 3.2 is the pilot of the `/<version>/<lang>/<page>` structure with shared co
 - **Page URLs are lowercase.** A page file or sidebar link with capitals 404s on the Linux server; the unit tests catch this.
 - A new page must pass `yarn lint` and `yarn test:unit`; add an e2e test in `tests/e2e/` for new behaviour, not for every doc page.
 - Follow `.editorconfig` (indentation, line endings).
-- `@nuxt/content` and the markdown directory were removed; do not reintroduce them. Content lives in `.vue` pages (`app/pages/`, or `app/content/` for multilingual versions).
+- `@nuxt/content` and the markdown directory were removed; do not reintroduce them. Content lives in `.vue` pages (`app/pages/`, or `app/content/` for the multilingual versions 3.2 and 4.0).
 
 ## Don'ts
 - Don't commit `.env` or secrets; update `.env.example` when adding a variable (and document it in `readme.md`).

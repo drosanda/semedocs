@@ -48,8 +48,8 @@
             <h2>List of Library</h2>
             <p>Here is the list of library currently exist on seme framework:</p>
             <ul>
-              <li><NuxtLink to="/4.0/library/seme_log">Seme Log - Logger (Docs on version 4)</NuxtLink></li>
-              <li><NuxtLink to="/4.0/library/seme_email">Seme Email - Email Sender (Docs on version 4)</NuxtLink></li>
+              <li><NuxtLink to="/4.0/en/library/seme_log">Seme Log - Logger (Docs on version 4)</NuxtLink></li>
+              <li><NuxtLink to="/4.0/en/library/seme_email">Seme Email - Email Sender (Docs on version 4)</NuxtLink></li>
 
             </ul>
           </div>

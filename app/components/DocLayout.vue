@@ -56,9 +56,9 @@ const props = defineProps({
 })
 
 const route = useRoute()
-const config = computed(() => layouts[props.name])
 // Versions under /<version>/<lang>/ set `lang` in their page meta; their nav is a function of it.
 const lang = computed(() => route.meta.lang)
+const config = computed(() => ({ ...layouts[props.name], ...layouts[props.name].byLang?.[lang.value] }))
 const nav = computed(() => typeof config.value.nav === 'function' ? config.value.nav(lang.value) : config.value.nav)
 const switcher = computed(() => {
   if (!lang.value) return []

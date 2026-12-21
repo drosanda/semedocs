@@ -1,0 +1,1 @@
+getCanonical(): string

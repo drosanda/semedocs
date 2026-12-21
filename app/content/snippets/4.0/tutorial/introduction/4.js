@@ -1,0 +1,16 @@
+{
+  "script": [
+    {
+      "src": "https://skin-cenah.b-cdn.net/js/vendor/jquery.min.js"
+    },
+    {
+      "src": "https://skin-cenah.b-cdn.net/js/vendor/bootstrap.min.js"
+    },
+    {
+      "src": "https://skin-cenah.b-cdn.net/js/plugins.js?v=0.0.2"
+    },
+    {
+      "src": "https://skin-cenah.b-cdn.net/js/app.js"
+    }
+  ]
+}

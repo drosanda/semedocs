@@ -25,7 +25,7 @@
                 <tr>
                   <td>4.0.3</td>
                   <td>
-                    <NuxtLink to="/4.0">English</NuxtLink> <NuxtLink to="/id">Bahasa</NuxtLink>
+                    <NuxtLink to="/4.0/en">English</NuxtLink> <NuxtLink to="/4.0/id">Bahasa</NuxtLink>
                   </td>
                   <td>
                     <img width="90" height="20" src='https://img.shields.io/badge/langID-22%25-d6cfcf' alt="documentation coverage Bahasa" />
@@ -83,7 +83,7 @@
           </nuxt-link>
         </div>
         <div class="nav-bottom-right">
-          <nuxt-link to="/4.0" class="btn">
+          <nuxt-link to="/4.0/en" class="btn">
             Version 4.0.3
             <i class="fa fa-chevron-right"></i>
           </nuxt-link>
