@@ -86,7 +86,6 @@
             </p>
             <div class="badges">
               <img width="90" height="20" src='https://img.shields.io/badge/version-4.0.3-ed6f75' alt="version" />
-              <img width="90" height="20" src='https://travis-ci.com/drosanda/seme-framework.svg?branch=master' alt="build status" />
               <img width="53" height="20" src='https://img.shields.io/badge/lang-id-e9bd2e' alt="version" />
               <img width="113" height="20" src="https://codecov.io/gh/drosanda/seme-framework/branch/master/graph/badge.svg?token=3WRW0SNO41" alt="code coverage" />
             </div>

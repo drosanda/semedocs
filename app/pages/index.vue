@@ -152,7 +152,6 @@
           <p>Here is the badges (indicator) of project status:</p>
           <div class="badges">
             <img width="90" height="20" src='https://img.shields.io/badge/version-4.0.3-ed6f75' alt="version" />
-            <img width="90" height="20" src='https://travis-ci.com/drosanda/seme-framework.svg?branch=master' alt="build status" />
             <img width="56" height="20" src='https://img.shields.io/badge/lang-en-e9bd2e' alt="version" />
             <img width="113" height="20" src="https://codecov.io/gh/drosanda/seme-framework/branch/master/graph/badge.svg?token=3WRW0SNO41" alt="Code coverage" />
             <img width="78" height="20" src="https://sonarcloud.io/api/project_badges/measure?project=drosanda_seme-framework&metric=bugs" alt="Bugs" />

@@ -88,9 +88,9 @@
                 <p><b>Caution</b></p>
                 <p>Please make sure this method has been loaded from <NuxtLink to="/4.0/tutorial/introduction/#view_html_head">header html  <i class="fa fa-window-restore"></i></NuxtLink> template, with the following order:</p>
                 <ul>
-                  <li><NuxtLink to="/4.0/controller/getAdditionalBefore/">&#x3C;?php $this-&#x3E;getAdditionalBefore()?&#x3E; <i class="fa fa-window-restore"></i></NuxtLink></li>
-                  <li><NuxtLink to="/4.0/controller/getAdditional/">&#x9;&#x3C;?php $this-&#x3E;getAdditional()?&#x3E; <i class="fa fa-window-restore"></i></NuxtLink></li>
-                  <li><NuxtLink to="/4.0/controller/getAdditionalAfter/">&#x9;&#x3C;?php $this-&#x3E;getAdditionalAfter()?&#x3E; <i class="fa fa-window-restore"></i></NuxtLink></li>
+                  <li><NuxtLink to="/4.0/controller/getadditionalbefore/">&#x3C;?php $this-&#x3E;getAdditionalBefore()?&#x3E; <i class="fa fa-window-restore"></i></NuxtLink></li>
+                  <li><NuxtLink to="/4.0/controller/getadditional/">&#x9;&#x3C;?php $this-&#x3E;getAdditional()?&#x3E; <i class="fa fa-window-restore"></i></NuxtLink></li>
+                  <li><NuxtLink to="/4.0/controller/getadditionalafter/">&#x9;&#x3C;?php $this-&#x3E;getAdditionalAfter()?&#x3E; <i class="fa fa-window-restore"></i></NuxtLink></li>
                 </ul>
               </div>
             </div>

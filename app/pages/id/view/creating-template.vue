@@ -52,7 +52,7 @@
               </li>
             </ul>
             <h2>TEMPLATE_NAME</h2>
-            <p>TEMPLATE_NAME is a directory have no special character except underscore. This directory name will be used as template if we loaded at controller using <NuxtLink to="/id/controller/setTheme">setTheme</NuxtLink>.</p>
+            <p>TEMPLATE_NAME is a directory have no special character except underscore. This directory name will be used as template if we loaded at controller using <NuxtLink to="/id/controller/settheme">setTheme</NuxtLink>.</p>
           </div>
         </div>
       </div>

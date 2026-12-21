@@ -70,7 +70,7 @@
           </nuxt-link>
         </div>
         <div class="nav-bottom-right">
-          <nuxt-link to="/id/controller/getKey/" class="btn">
+          <nuxt-link to="/id/controller/getkey/" class="btn">
             Metode getKey
             <i class="fa fa-chevron-right"></i>
           </nuxt-link>

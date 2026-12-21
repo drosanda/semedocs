@@ -81,7 +81,7 @@
 
             <div class="nav-bottom">
               <div class="nav-bottom-left">
-                <nuxt-link to="/4.0/controller/loadLayout/" class="btn">
+                <nuxt-link to="/4.0/controller/loadlayout/" class="btn">
                   <i class="fa fa-chevron-left"></i>
                   loadLayout
                 </nuxt-link>

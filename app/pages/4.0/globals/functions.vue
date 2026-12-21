@@ -53,7 +53,6 @@ definePageMeta({ layout: 'v4-0' })
 export default {
   data() {
     return {
-      title: 'Global: Functions - Seme Framework v4.0',
       name: 'Seme Framework 4',
       suffix: ' - Seme Framework 4',
       title: 'Global Functions',

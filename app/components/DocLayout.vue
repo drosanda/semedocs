@@ -5,7 +5,6 @@
         <img :src="logo" width="240" height="40" alt="Seme Framework Logo">
         <div v-if="config.badge" class="badges">
           <img width="90" height="20" :src="'https://img.shields.io/badge/version-' + config.badge.version + '-ed6f75'" alt="version">
-          <img width="90" height="20" src='https://travis-ci.com/drosanda/seme-framework.svg?branch=master' alt="build status">
           <img width="90" height="20" :src="'https://img.shields.io/badge/lang-' + config.badge.lang + '-e9bd2e'" alt="language">
         </div>
         <div v-if="config.search" class="search-box">

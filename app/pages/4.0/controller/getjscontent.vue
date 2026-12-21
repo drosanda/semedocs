@@ -59,7 +59,7 @@
 
             <div class="nav-bottom">
               <div class="nav-bottom-left">
-                <nuxt-link to="/4.0/controller/getIcon/" class="btn">
+                <nuxt-link to="/4.0/controller/geticon/" class="btn">
                   <i class="fa fa-chevron-left"></i>
                   getIcon
                 </nuxt-link>

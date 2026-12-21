@@ -109,7 +109,7 @@ seme-framework/
                 </nuxt-link>
               </div>
               <div class="nav-bottom-right">
-                <nuxt-link to="/4.0/controller/getTitle/" class="btn">
+                <nuxt-link to="/4.0/controller/gettitle/" class="btn">
                   getTitle
                   <i class="fa fa-chevron-right"></i>
                 </nuxt-link>
