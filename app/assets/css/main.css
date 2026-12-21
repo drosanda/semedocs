@@ -823,3 +823,8 @@ button.hamburger {
 .tweet-embed {
   min-height: 2em;
 }
+
+/* Language switcher in the sidebar of /<version>/<lang>/ docs */
+.lang-switch { margin: 8px 0; font-size: 0.85rem; }
+.lang-switch a { margin-right: 12px; }
+.lang-switch a.is-active { font-weight: bold; text-decoration: underline; }

@@ -44,7 +44,7 @@
                 </tr>
                 <tr>
                   <td>3.2.5</td>
-                  <td><NuxtLink to="/3.2">English</NuxtLink></td>
+                  <td><NuxtLink to="/3.2/en">English</NuxtLink></td>
                   <td>
                     <img width="90" height="20" src='https://img.shields.io/badge/langID-0%25-f1f1f1' alt="documentation coverage for Bahasa" />
                     <img width="90" height="20" src='https://img.shields.io/badge/langEN-27%25-efe4ae' alt="documentation coverage for English" />

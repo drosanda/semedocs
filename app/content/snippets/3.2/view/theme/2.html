@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <title><?=$this->getTitle()?></title>
+
+  <!-- CSS link from theme.json -->
+  <?php $this->getAdditional(); ?>
+ </head>
+ <body>
+  <?php $this->getThemeContent() ?>
+
+  <!-- from script.json -->
+  <?php $this->getJsFooter(); ?>
+
+  <!-- Load and execute javascript -->
+  <script>
+   //javascript loaded from putJsReady()
+   <?php $this->getJsReady(); ?>
+
+   //javascript loaded from putJsContent()
+   <?php $this->getJsContent(); ?>
+ </script>
+</body>
+</html>

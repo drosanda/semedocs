@@ -2,7 +2,7 @@
 import withNuxt from './.nuxt/eslint.config.mjs'
 
 export default withNuxt({
-  ignores: ['.output/', 'test-results/', 'playwright-report/', 'deploy/', 'public/']
+  ignores: ['app/content/snippets/', '.output/', 'test-results/', 'playwright-report/', 'deploy/', 'public/']
 }, {
   // Pages are hand-written docs; the formatting rules would only add noise.
   files: ['app/pages/**/*.vue'],
@@ -13,7 +13,7 @@ export default withNuxt({
   }
 }, {
   // Pages use Nuxt 2 style options and the head plugin handles untyped objects.
-  files: ['app/plugins/**', 'app/components/HighlightCode.vue'],
+  files: ['app/plugins/**', 'app/composables/**', 'app/components/HighlightCode.vue'],
   rules: {
     '@typescript-eslint/no-explicit-any': 'off',
     'vue/no-v-html': 'off'

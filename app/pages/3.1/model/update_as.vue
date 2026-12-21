@@ -14,7 +14,7 @@
           <div class="content">
             <h1 class="">Update AS Method</h1>
             <p>
-              The <code>update_as</code> method is like <NuxtLink to="/3.2/model/update">update method <i class="fa fa-window-restore"></i></NuxtLink> but with <b>unescaped</b> key value pair.
+              The <code>update_as</code> method is like <NuxtLink to="/3.2/en/model/update">update method <i class="fa fa-window-restore"></i></NuxtLink> but with <b>unescaped</b> key value pair.
               This method suitable for updating column to column in a table or suitable for another advanced SQL <code>UPDATE</code> operation.
               This method is available from SEME Framework version 3.1.0.
             </p>
@@ -30,7 +30,7 @@
 
             <h2>Basic Usage</h2>
             <p>
-              Here is the basic usage <code>update_as</code> method from <code>$db</code> property on <NuxtLink to="/3.2/model/#SENE_Model">SENE_Model <i class="fa fa-window-restore"></i></NuxtLink> class.
+              Here is the basic usage <code>update_as</code> method from <code>$db</code> property on <NuxtLink to="/3.2/en/model/#SENE_Model">SENE_Model <i class="fa fa-window-restore"></i></NuxtLink> class.
             </p>
             <MacWindowCodeSnippet lang="php">
                   $this-&#x3E;db-&#x3E;update_as(string $table_name, array $data_update, [bool $is_debug=0]): bool
