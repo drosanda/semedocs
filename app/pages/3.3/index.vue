@@ -34,7 +34,7 @@
           </nuxt-link>
         </div>
         <div class="nav-bottom-right">
-          <nuxt-link to="/4.0" class="btn">
+          <nuxt-link to="/4.0/en" class="btn">
             Version: 4.0.x
             <i class="fa fa-chevron-right"></i>
           </nuxt-link>

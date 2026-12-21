@@ -3,7 +3,7 @@
 // hreflang, JSON-LD, breadcrumbs). Content lives in app/content/<version>/.
 import { defaultLang, langs } from '~/data/i18n'
 import layouts from '~/data/layouts'
-import { releases } from '~/data/versions'
+import { docNames, releases } from '~/data/versions'
 
 // Lazy loaders, keyed like "../content/3.2/controller/index.en.vue".
 const modules = import.meta.glob('../content/*/**/*.vue')
@@ -54,7 +54,7 @@ export async function useDocPage(version: string, lang: string) {
   const names = flatten(typeof layout.nav === 'function' ? layout.nav(lang) : layout.nav)
   const crumbs: { text: string, to?: string }[] = [
     { text: 'Seme Framework', to: '/' },
-    { text: `${version}.x`, ...(path ? { to: root } : {}) }
+    { text: `${(releases as any)[version]}${lang === defaultLang ? '' : ` (${lang.toUpperCase()})`}`, ...(path ? { to: root } : {}) }
   ]
   for (let i = 1; i < slug.length; i++) {
     const to = `${root}/${slug.slice(0, i).join('/')}`
@@ -62,8 +62,8 @@ export async function useDocPage(version: string, lang: string) {
   }
   if (path) crumbs.push({ text: meta.title })
 
-  const release = (releases as any)[version]
-  const suffix = path ? ` - Seme Framework ${release}` : ''
+  const docName = meta.name || (docNames as any)[version]
+  const suffix = meta.suffix ?? ` - ${docName}`
   const title = `${meta.title}${suffix}`
   const pageUrl = `${urlOf(shown)}`
   const items = crumbs.map((c, i) => ({
@@ -77,7 +77,7 @@ export async function useDocPage(version: string, lang: string) {
     htmlAttrs: { lang },
     meta: [
       { key: 'description', name: 'description', content: meta.description },
-      { key: 'og:title', name: 'og:title', content: `Seme Framework ${release}: ${meta.title}` },
+      { key: 'og:title', name: 'og:title', content: `${docName}: ${meta.title}` },
       { key: 'og:description', name: 'og:description', content: meta.description },
       // Untranslated pages are a copy of the default language: keep them out of the index.
       ...(fallback ? [{ key: 'robots1', name: 'robots', content: 'NOINDEX,FOLLOW' }] : [])

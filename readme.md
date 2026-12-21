@@ -45,7 +45,7 @@ All are optional; defaults point to `http://localhost:$PORT`.
 ## Project structure
 - All sources are in `app/` (Nuxt 4 layout) and static files in `public/`.
 - `app/pages/<version>/` – documentation pages per Seme version (`3.0`–`4.0`); `app/pages/id/` is the Indonesian version.
-- `app/content/` – content of the multilingual versions (`/3.2/{en,id}/...`): `<path>.<lang>.vue` for prose, `snippets/` for code shared by all languages. See `docs/pilot-3.2-multilang.md`.
+- `app/content/` – content of the multilingual versions (`/3.2/{en,id}/...`, `/4.0/{en,id}/...`): `<path>.<lang>.vue` for prose, `snippets/` for code shared by all languages. See `docs/pilot-3.2-multilang.md` and `docs/version4-multilang.md`.
 - `app/layouts/` – one tiny file per layout that pages reference with `definePageMeta({ layout: 'v4-0' })`; each just renders `<DocLayout name="...">`.
 - `app/components/DocLayout.vue` – the shared page shell (sidebar, footer, head/meta). Per-layout settings live in `app/data/layouts.js`.
 - `tests/` - `unit/` (Vitest) and `e2e/` (Playwright); `deploy/` - server scripts and systemd unit used by the deploy workflow.

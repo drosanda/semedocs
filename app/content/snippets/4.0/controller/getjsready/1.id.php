@@ -1,0 +1,1 @@
+$this->getJsReady(): string

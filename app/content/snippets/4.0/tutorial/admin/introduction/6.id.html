@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+  <?php $this->getThemeElement("page/partials/head",$__forward); ?>
+  <body>
+    <!-- Page Wrapper -->
+    <div id="page-wrapper" class="page-loading">
+      <!-- Preloader -->
+      <div class="preloader themed-background">
+        <h1 class="push-top-bottom text-light text-center" ><strong><?=$this->config->semevar->app_name;?></strong><br><small>Loading...</small></h1>
+        <div class="inner">
+          <h3 class="text-light visible-lt-ie10"><strong>Loading..</strong></h3>
+          <div class="preloader-spinner hidden-lt-ie10"></div>
+        </div>
+      </div>
+      <!-- END Preloader -->
+      <div id="page-container" class="sidebar-mini sidebar-visible-lg-mini">
+        <!-- Alternative Sidebar -->
+        <?php $this->getThemeElement("page/partials/sidebar_alt",$__forward); ?>
+        <!-- END Alternative Sidebar -->
+        <!-- Main Sidebar -->
+        <?php $this->getThemeElement("page/partials/sidebar",$__forward); ?>
+        <!-- END Main Sidebar -->
+        <!-- Main Container -->
+        <div id="main-container">
+          <!-- Header -->
+          <?php $this->getThemeElement("page/partials/header",$__forward); ?>
+          <!-- END Header -->
+          <!-- Main Container -->
+          <!-- Global Message -->
+          <?php $this->getThemeElement("page/partials/global_message",$__forward); ?>
+          <!-- Global Message -->
+          <?php $this->getThemeContent(); ?>
+          <!-- Main Container End -->
+          <!-- Footer -->
+          <?php $this->getThemeElement("page/partials/footer",$__forward); ?>
+          <!-- End Footer -->
+        </div>
+        <!-- End Main Container -->
+      </div>
+      <!-- End Page Container -->
+    </div>
+    <!-- End Page Wrapper -->
+    <!-- Foot -->
+    <?php $this->getThemeElement("page/partials/foot",$__forward); ?>
+    <!-- End Foot -->
+    <div id="modal-preloader" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+      <div class="modal-dialog slideInDown animated">
+        <div class="modal-content" style="background-color: #000;color: #fff;">
+          <!-- Modal Header -->
+          <div class="modal-header text-center" style="border: none;">
+            <h2 class="modal-title"><i class="fa fa-spin fa-refresh"></i> Loading...</h2>
+          </div>
+          <!-- END Modal Header -->
+        </div>
+      </div>
+    </div>
+    <!-- jQuery, Bootstrap.js, jQuery plugins and Custom JS code -->
+    <?php $this->getJsFooter(); ?>
+    <!-- Load and execute javascript code used only in this page -->
+    <script>
+      public from_user_id = '';
+      public from_user_nama = '';
+      public to_user_id = '';
+      public to_user_nama = '';
+      public chat_active = 1;
+      public last_pesan_id = 0;
+      public iterator = 1;
+      public base_url = '<?=base_url_admin()?>';
+      $(document).ready(function(e){
+        <?php $this->getJsReady(); ?>
+      });
+      <?php $this->getJsContent(); ?>
+    </script>
+  </body>
+</html>

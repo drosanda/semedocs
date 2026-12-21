@@ -90,16 +90,16 @@
               Here is some quick links:
             </p>
              <div class="buttons is-centered">
-               <nuxt-link to="/4.0/downloads" class="btn">
+               <nuxt-link to="/4.0/en/downloads" class="btn">
                  Download &amp; Install 4.0
                </nuxt-link>
-               <nuxt-link to="/4.0/tutorial" class="btn">
+               <nuxt-link to="/4.0/en/tutorial" class="btn">
                  Getting Started 4.0
                </nuxt-link>
                <nuxt-link to="/issue" class="btn">
                  Issue
                </nuxt-link>
-               <nuxt-link to="/id" class="btn">
+               <nuxt-link to="/4.0/id" class="btn">
                  Bahasa version
                </nuxt-link>
              </div>
@@ -110,28 +110,28 @@
              </p>
              <ol>
                <li>
-                 Seme Framework is made with the PHP programming language, does not need to initialize data types, and is still in the same family as the <b>C programming language</b>. Read more about <NuxtLink to="/id/tutorial/basic-php">PHP basics <i class="fa fa-window-restore"></i></NuxtLink>.
+                 Seme Framework is made with the PHP programming language, does not need to initialize data types, and is still in the same family as the <b>C programming language</b>. Read more about <NuxtLink to="/4.0/id/tutorial/basic-php">PHP basics <i class="fa fa-window-restore"></i></NuxtLink>.
                </li>
                <li>
                  The Seme Framework is very lightweight because it only builds the basic code for its abstract classes and is tested each development with <code>CacheGrind</code> from the XDEBUG extension in PHP.
                </li>
                <li>
-                 Seme Framework uses the <b>Model View Controller (MVC)</b> concept, so that code generation can be more structured. Read more about <NuxtLink to="/id/tutorial/basic-mvc">MVC <i class="fa fa-window-restore"></i></NuxtLink>.
+                 Seme Framework uses the <b>Model View Controller (MVC)</b> concept, so that code generation can be more structured. Read more about <NuxtLink to="/4.0/id/tutorial/basic-mvc">MVC <i class="fa fa-window-restore"></i></NuxtLink>.
                </li>
                <li>
-                 The Seme Framework has <b>automatic routing</b>, so page creation can be quickly generated directly with the URL route. Read more about <NuxtLink to="/4.0/uri_routing">URI routing <i class="fa fa-window-restore"></i></NuxtLink>.
+                 The Seme Framework has <b>automatic routing</b>, so page creation can be quickly generated directly with the URL route. Read more about <NuxtLink to="/4.0/en/uri_routing">URI routing <i class="fa fa-window-restore"></i></NuxtLink>.
                </li>
                <li>
-                 The Seme Framework supports creating <b>display themes</b> where the same views can be reused without having to re-code them. Read more about <NuxtLink to="/4.0/view/theme">Display Themes <i class="fa fa-window-restore"></i></NuxtLink>.
+                 The Seme Framework supports creating <b>display themes</b> where the same views can be reused without having to re-code them. Read more about <NuxtLink to="/4.0/en/view/theme">Display Themes <i class="fa fa-window-restore"></i></NuxtLink>.
                </li>
                <li>
-                 Seme Framework has a <b>database query builder</b> class for SQL preparation, so you don't have to worry about SQL code incorrectly when interacting with the database. Read more about <NuxtLink to="/id/model">Model Class <i class="fa fa-window-restore"></i></NuxtLink>.
+                 Seme Framework has a <b>database query builder</b> class for SQL preparation, so you don't have to worry about SQL code incorrectly when interacting with the database. Read more about <NuxtLink to="/4.0/id/model">Model Class <i class="fa fa-window-restore"></i></NuxtLink>.
                </li>
                <li>
-                 Seme Framework can also be <b>integrated</b> / linked with additional modules or <code>libraries</code> that both use the PHP programming language. Read more about <NuxtLink to="/4.0/library">Library <i class="fa fa-window-restore"></i></NuxtLink>.
+                 Seme Framework can also be <b>integrated</b> / linked with additional modules or <code>libraries</code> that both use the PHP programming language. Read more about <NuxtLink to="/4.0/en/library">Library <i class="fa fa-window-restore"></i></NuxtLink>.
                </li>
                <li>
-                 The Seme Framework has several tutorial guides and documentation for its use. Read more about <NuxtLink to="/4.0/tutorial">Tutorial <i class="fa fa-window-restore"></i></NuxtLink>.
+                 The Seme Framework has several tutorial guides and documentation for its use. Read more about <NuxtLink to="/4.0/en/tutorial">Tutorial <i class="fa fa-window-restore"></i></NuxtLink>.
                </li>
              </ol>
 

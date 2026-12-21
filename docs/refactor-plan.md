@@ -1,6 +1,9 @@
 # Refactor plan: one content source, many versions and languages
 
-Status: **analysis only, no code changed yet.** Written 2026-12-21.
+Status (2026-12-21): **3.2 is migrated** ([`pilot-3.2-multilang.md`](pilot-3.2-multilang.md)) and **4.0 `en`+`id` are migrated**
+([`version4-multilang.md`](version4-multilang.md)). Not yet done: 3.1, 3.3/3.0 stubs and cleanup (phase 5, 6).
+The sections below are the original analysis and design; where they differ, the two documents above describe
+what was built (e.g. content files are `<path>.<lang>.vue` with `export const meta`, not `<page>/en.vue` + `meta.js`).
 
 ## Goal
 

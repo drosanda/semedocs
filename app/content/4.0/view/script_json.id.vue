@@ -1,0 +1,60 @@
+<template>
+              <h1 class="">File <code>script.json</code></h1>
+              <p>
+                File script.json berisikan kode untuk script tags yang akan digunakan untuk memanggil javascript pada tampilan tema.
+                File ini dibutuhkan untuk membuat tema view di Seme Framework 4.
+              </p>
+
+              <h2>Lokasi</h2>
+              <p>
+                Lokasi file ini ada di dalam direktori tema.
+              </p>
+              <CodeSnippet src="4.0/view/script_json/1" />
+
+              <h2 class="">Cara kerja</h2>
+              <p>
+                File script.json diproses oleh <DocLink to="/4.0/controller/constructor/">metode constructor dari kelas SENE_Controller</DocLink> dan dioutputkan oleh <DocLink to="/4.0/controller/getjsfooter/">metode getJsFooter() dari SENE_Controller</DocLink>.
+              </p>
+
+              <h5>Cara Penggunaan dengan JSON String</h5>
+              <p>
+                Berikut ini adalah cara penggunaan file script.json dengan json string.
+              </p>
+              <CodeSnippet src="4.0/view/script_json/2" />
+
+              <h5>Cara penggunaan dengan JSON Object</h5>
+              <p>
+                Berikut ini adalah cara penggunaan dengan menggunakan JSON Object.
+              </p>
+              <p>
+                Cara ini baru tersedia mulai dari versi Seme Framework 4.0.2.
+              </p>
+              <CodeSnippet src="4.0/view/script_json/3" />
+
+              <h2>Penggunaan kode <code>&#123;&#123;cdn_url&#125;&#125;</code> dan <code>&#123;&#123;base_url&#125;&#125;</code></h2>
+              <p>
+                File script.json mendukung penggunaan kode <code>&#123;&#123;cdn_url&#125;&#125;</code> dan <code>&#123;&#123;base_url&#125;&#125;</code> untuk menggantikan base_url dan url untuk CDN (cdn_url).
+              </p>
+
+  <div class="nav-bottom">
+          <div class="nav-bottom-left">
+            <DocLink to="/4.0/view/cdn_url/" class="btn">
+              <i class="fa fa-chevron-left"></i>
+              cdn_url
+            </DocLink>
+          </div>
+          <div class="nav-bottom-right">
+            <DocLink to="/4.0/view/theme_json/" class="btn">
+              theme.json
+              <i class="fa fa-chevron-right"></i>
+            </DocLink>
+          </div>
+        </div>
+</template>
+
+<script>
+export const meta = {
+  title: 'File script.json',
+  description: 'Pelajari cara penggunaan file script.json dalam tema view Seme Framework 4.'
+}
+</script>

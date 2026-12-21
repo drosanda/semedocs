@@ -30,6 +30,7 @@
 
 <script>
 export const meta = {
+  suffix: '',
   title: 'Seme Framework version 3.2.5 Documentation',
   description: 'Learn more about Seme Framework version 3.2.5 through this documentation.'
 }

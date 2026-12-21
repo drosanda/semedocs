@@ -1,0 +1,1 @@
+resetThemeContent(): $this

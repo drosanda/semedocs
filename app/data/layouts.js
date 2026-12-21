@@ -14,6 +14,8 @@ const MADE_ID = 'Dibuat sepenuh cinta di Bandung, Indonesia oleh Daeng Rosanda, 
 //   search:    show the Google CSE search box
 //   analytics: render the AMP analytics tag
 //   footer:    { copyright, updated, links } where links toggles Privacy/Terms
+//   nav:       a list, or a function of the language for /<version>/<lang>/ docs
+//   byLang:    { <lang>: { ...settings } } overrides for one language
 export default {
   default: {
     title: 'Seme Framework Documentation',
@@ -31,18 +33,18 @@ export default {
     badge: { version: latest, lang: 'en' },
     search: true,
     analytics: true,
-    nav: v4Nav('/4.0'),
-    footer: { copyright: `Copyright © 2014-2026. ${MADE_EN}`, updated: 'Last updated on December 21, 2026', links: true }
-  },
-  id: {
-    title: 'Seme Framework 4 Bahasa Indonesia',
-    description: 'Dokumentasi Seme Framework 4 Bahasa Indonesia',
-    suffix: 'Seme Framework',
-    badge: { version: latest, lang: 'id' },
-    search: true,
-    analytics: true,
-    nav: idNav('/id'),
-    footer: { copyright: `Copyright © 2014-2026. ${MADE_ID}`, updated: 'Terakhir Diperbarui 21 Desember 2026', links: true }
+    // A function of the language: /4.0/<lang>/... (see docs/version4-multilang.md).
+    nav: (lang) => (lang === 'id' ? idNav('/4.0/id') : v4Nav('/4.0/en')),
+    footer: { copyright: `Copyright © 2014-2026. ${MADE_EN}`, updated: 'Last updated on December 21, 2026', links: true },
+    // Settings that replace the ones above when the page language matches.
+    byLang: {
+      id: {
+        title: 'Seme Framework 4 Bahasa Indonesia',
+        description: 'Dokumentasi Seme Framework 4 Bahasa Indonesia',
+        badge: { version: latest, lang: 'id' },
+        footer: { copyright: `Copyright © 2014-2026. ${MADE_ID}`, updated: 'Terakhir Diperbarui 21 Desember 2026', links: true }
+      }
+    }
   },
   issue: {
     title: 'Seme Framework Troubleshooting',

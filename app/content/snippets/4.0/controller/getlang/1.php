@@ -1,0 +1,1 @@
+getLang(): string

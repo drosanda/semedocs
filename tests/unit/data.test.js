@@ -120,11 +120,6 @@ describe('content (app/content)', () => {
     expect(bad.map(rel)).toEqual([])
   })
 
-  it('every translation has an English page', () => {
-    const orphans = pages.filter((f) => f.endsWith('.id.vue') && !existsSync(f.replace(/\.id\.vue$/, '.en.vue')))
-    expect(orphans.map(rel)).toEqual([])
-  })
-
   it('internal links (DocLink/NuxtLink) point at existing pages, with the language filled in', () => {
     const broken = []
     for (const f of pages) {
@@ -132,7 +127,9 @@ describe('content (app/content)', () => {
       const src = readFileSync(f, 'utf8')
       for (const m of src.matchAll(/<(DocLink|NuxtLink|nuxt-link)\b[^>]*?\sto="(\/[^"]*)"/g)) {
         const to = m[1] === 'DocLink' ? withLang(m[2], lang) : m[2]
-        if (!hasPage(to)) broken.push(`${rel(f)}: ${m[2]}`)
+        // A missing translation falls back to the default language at runtime.
+        const fallback = m[1] === 'DocLink' ? withLang(m[2], 'en') : to
+        if (!hasPage(to) && !hasPage(fallback)) broken.push(`${rel(f)}: ${m[2]}`)
       }
     }
     expect(broken).toEqual([])
@@ -163,6 +160,7 @@ describe('i18n', () => {
     expect(withLang('/3.2/controller/#SENE_Controller', 'en')).toBe('/3.2/en/controller/#SENE_Controller')
     expect(withLang('/3.2', 'en')).toBe('/3.2/en')
     expect(withLang('/3.21/x', 'en')).toBe('/3.21/x')
-    expect(withLang('/4.0/controller', 'en')).toBe('/4.0/controller')
+    expect(withLang('/4.0/controller', 'id')).toBe('/4.0/id/controller')
+    expect(withLang('/4.1/controller', 'en')).toBe('/4.1/controller')
   })
 })

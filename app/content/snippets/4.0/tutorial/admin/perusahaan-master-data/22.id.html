@@ -1,0 +1,74 @@
+<div id="page-content">
+  <!-- Static Layout Header -->
+  <div class="content-header">
+    <div class="row">
+      <div class="col-md-6 col-sm-6">
+        <div class="btn-group">
+          <a id="" href="<?=base_url_admin('perusahaan/masterdata/')?>" class="btn btn-default"><i class="fa fa-chevron-left"></i> Kembali</a>
+        </div>
+      </div>
+      <div class="col-md-6 col-sm-6">
+        <div class="btn-group pull-right">
+          <a id="" href="<?=base_url_admin('perusahaan/masterdata/edit/'.$acm->id)?>" class="btn btn-info"><i class="fa fa-edit"></i> Edit</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ul class="breadcrumb breadcrumb-top">
+    <li>Admin</li>
+    <li>Perusahaan</li>
+    <li><a href="<?=base_url_admin("perusahaan/masterdata/")?>">Master Data</a></li>
+    <li>Detail #<?=$acm->id?></li>
+  </ul>
+  <!-- END Static Layout Header -->
+
+  <div class="block full">
+    <div class="block-title">
+      <h4><strong>Informasi Detail</strong></h4>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <table class="table table-bordered">
+          <tbody>
+            <tr>
+              <th class="col-md-2">Nama</th>
+              <td class="col-md-1">:</td>
+              <td><?=$acm->nama?></td>
+            </tr>
+            <tr>
+              <th>Jenis</th>
+              <td>:</td>
+              <td><?=$acm->utype?></td>
+            </tr>
+            <tr>
+              <th>Kode</th>
+              <td>:</td>
+              <td><?=$acm->kode?></td>
+            </tr>
+            <tr>
+              <th>Alamat</th>
+              <td>:</td>
+              <td>
+                <?=isset($acm->desakel)?$acm->desakel:''?>
+                <?=isset($acm->kecamatan)?$acm->kecamatan:''?><br />
+                <?=isset($acm->kabkota)?$acm->kabkota:''?>
+                <?=isset($acm->provinsi)?$acm->provinsi:''?><br />
+                <?=isset($acm->negara)?$acm->negara:''?>
+              </td>
+            </tr>
+            <tr>
+              <th>Telp</th>
+              <td>:</td>
+              <td><?=$acm->telp?></td>
+            </tr>
+            <tr>
+              <th>Status</th>
+              <td>:</td>
+              <td><?=!empty($acm->is_active) ? '<label class="label label-success">Aktif</label>': '<label class="label label-default">Tidak Aktif</label>'?></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
