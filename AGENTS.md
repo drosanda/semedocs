@@ -36,6 +36,13 @@ Sources live in `app/` (Nuxt 4 layout); static files are in `public/`.
 - `deploy/` - `run.sh`, `activate-release.sh` and `semedocs.service` used by `.github/workflows/deploy.yml`; setup notes in `deploy/README-deploy.md`.
 - `public/sw.js` - self-unregistering service worker that removes the old PWA worker from visitors' browsers. Keep it.
 
+## Planned refactor
+A restructure to `/<version>/<lang>/<page>` URLs with shared, language-neutral code
+snippets is planned (nothing implemented yet); see `docs/refactor-plan.md`. Until it lands,
+the structure above is still current. Meanwhile: when changing a code sample, update the
+same sample in the matching `4.0` and `id` page (and `3.1`/`3.2` if it exists there),
+and don't add pages that exist in only one of `4.0`/`id` without noting it in the PR.
+
 ## Conventions
 - **New doc page:** add the `.vue` file under the right `pages/<version>/` folder, set the matching `layout`, and add a sidebar entry in the matching `app/data/nav/` file. Otherwise the page is unreachable from the menu.
 - **Code samples:** always use `<MacWindowCodeSnippet lang="php">...</MacWindowCodeSnippet>`, never raw `<pre><code>`.
