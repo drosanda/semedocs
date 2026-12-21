@@ -1,0 +1,9 @@
+...
+//data input
+$di = array();
+...
+$di['id'] = 'NULL';
+$di['cdate'] = 'NOW()';
+..
+$res = $this->aakm->set($di);
+...

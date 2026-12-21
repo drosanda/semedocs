@@ -1,0 +1,9 @@
+-| app/
+---| view/
+-----| front/
+-------| theme.json
+-------| script.json
+-------| page/
+---------| col-1.php
+-----------| html/
+-------------| head.php

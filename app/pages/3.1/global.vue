@@ -4,7 +4,7 @@
       <nav class="breadcrumb" aria-label="breadcrumbs">
         <ul class="breadcrumbs">
           <li class=""><NuxtLink to="/">Seme Framework</NuxtLink></li>
-          <li class=""><NuxtLink to="/3.2">3.2.x</NuxtLink></li>
+          <li class=""><NuxtLink to="/3.2/en">3.2.x</NuxtLink></li>
           <li class="unavailable">Global Variabel and Constant</li>
         </ul>
       </nav>

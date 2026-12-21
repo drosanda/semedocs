@@ -1,0 +1,1 @@
+setCanonical(string $url): $this

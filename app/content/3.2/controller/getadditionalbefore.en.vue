@@ -1,0 +1,45 @@
+<template>
+  <h1 class="">getAdditionalBefore method</h1>
+  <p>
+    The <code>getAdditionalBefore</code> method is used to retrieve set of values that loaded through loadCss method with <code>$utype</code> value equal to &#x22;before&#x22;.
+  </p>
+
+  <h2>Basic Usage</h2>
+  <p>
+    Here is the basic usage for <code>getAdditionalBefore</code> method from <DocLink to="/3.2/controller/#SENE_Controller">SENE_Controller <i class="fa fa-window-restore"></i></DocLink> class.
+  </p>
+  <CodeSnippet src="3.2/controller/getadditionalbefore/1" />
+
+  <h3>Parameters</h3>
+  <p>
+    This method does not require any parameter.
+  </p>
+
+  <h2>Example Usage</h2>
+  <p>
+    Usually this method called inside a layout file. Here is the basic example for <code>getAdditionalBefore</code> method that implemented on <code>col-1.php</code> layout file.
+  </p>
+  <CodeSnippet src="3.2/controller/getadditionalbefore/2" />
+
+  <div class="nav-bottom">
+    <div class="nav-bottom-left">
+      <DocLink to="/3.2/controller/getadditionalafter/" class="btn">
+        <i class="fa fa-chevron-left"></i>
+        getAdditionalAfter
+      </DocLink>
+    </div>
+    <div class="nav-bottom-right">
+      <DocLink to="/3.2/controller/getauthor/" class="btn">
+        getAuthor
+        <i class="fa fa-chevron-right"></i>
+      </DocLink>
+    </div>
+  </div>
+</template>
+
+<script>
+export const meta = {
+  title: 'getAdditionalAfter method',
+  description: 'Learn more about getAdditionalAfter method on SENE_Controller class Seme Framework 3.2.x'
+}
+</script>

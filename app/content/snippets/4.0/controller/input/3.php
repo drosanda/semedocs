@@ -1,0 +1,13 @@
+class Product extends SENE_Controller{
+  public function __construct(){
+    parent::__construct();
+  }
+  ...
+  public function detail(){
+    ...
+    //example URL Request, localhost/seme_framework/product/detail/?id=100
+    $product_id = $this->input->get('id');
+    ....
+  }
+  ...
+}

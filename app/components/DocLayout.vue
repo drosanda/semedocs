@@ -17,7 +17,10 @@
             </div>
           </form>
         </div>
-        <DocNav :items="config.nav" />
+        <div v-if="switcher.length" class="badges lang-switch">
+          <NuxtLink v-for="l in switcher" :key="l.code" :to="l.to" :class="{ 'is-active': l.active }" :hreflang="l.code">{{ l.label }}</NuxtLink>
+        </div>
+        <DocNav :items="nav" />
         <br>
         <br>
         <br>
@@ -44,6 +47,7 @@
 
 <script setup>
 import layouts from '~/data/layouts'
+import { langs } from '~/data/i18n'
 
 // Shared shell for every documentation layout. Layout files in /layouts only
 // pick which entry of data/layouts.js to use.
@@ -52,7 +56,15 @@ const props = defineProps({
 })
 
 const route = useRoute()
-const config = computed(() => layouts[props.name])
+// Versions under /<version>/<lang>/ set `lang` in their page meta; their nav is a function of it.
+const lang = computed(() => route.meta.lang)
+const config = computed(() => ({ ...layouts[props.name], ...layouts[props.name].byLang?.[lang.value] }))
+const nav = computed(() => typeof config.value.nav === 'function' ? config.value.nav(lang.value) : config.value.nav)
+const switcher = computed(() => {
+  if (!lang.value) return []
+  const [, version, , ...rest] = route.path.split('/')
+  return langs.map((l) => ({ ...l, active: l.code === lang.value, to: ['', version, l.code, ...rest].join('/') }))
+})
 const logo = '/logo.png'
 const open = ref(false)
 
