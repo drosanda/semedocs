@@ -1,3 +1,6 @@
+import { readdirSync } from 'node:fs'
+import { join } from 'node:path'
+
 // Nuxt 4 configuration. `.env` is loaded by Nuxt itself.
 const port = process.env.PORT || '3001'
 const local = `http://localhost:${port}`
@@ -5,6 +8,28 @@ const originUrl = process.env.ORIGIN_URL || local
 const cdnUrl = process.env.CDN_URL || local
 const gaId = process.env.GOOGLE_ANALYTICS_ID || ''
 const description = 'Deployable and lightweight PHP MVC framework that is suitable for small and medium web app'
+
+// Pages under app/content/<version>/<path>.<lang>.vue are served by dynamic routes, so the
+// sitemap module cannot discover them: list one URL per translated file.
+const contentUrls = () => {
+  const root = join(process.cwd(), 'app/content')
+  const urls: string[] = []
+  const walk = (dir: string, rel: string[]) => {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      if (e.isDirectory()) {
+        if (!(rel.length === 0 && e.name === 'snippets')) walk(join(dir, e.name), [...rel, e.name])
+        continue
+      }
+      const m = e.name.match(/^(.+)\.([a-z]{2})\.vue$/)
+      if (!m) continue
+      const [version, ...parts] = rel
+      const path = m[1] === 'index' ? parts : [...parts, m[1]]
+      urls.push('/' + [version, m[2], ...path].join('/'))
+    }
+  }
+  walk(root, [])
+  return urls
+}
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-11-26',
@@ -61,6 +86,10 @@ export default defineNuxtConfig({
   // Code samples live inside slots; keep their line breaks and indentation.
   vue: {
     compilerOptions: { whitespace: 'preserve' }
+  },
+
+  sitemap: {
+    urls: contentUrls()
   },
 
   site: {

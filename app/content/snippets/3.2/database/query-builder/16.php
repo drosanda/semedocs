@@ -1,0 +1,1 @@
+$this->db->esc($str);

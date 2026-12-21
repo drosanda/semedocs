@@ -1,4 +1,4 @@
-import { latest } from './versions'
+import { latest, releases } from './versions'
 import v4Nav from './nav/v4'
 import idNav from './nav/id'
 import legacyNav from './nav/legacy'
@@ -74,9 +74,10 @@ export default {
     title: 'Seme Framework Documentation v3.2.5',
     description: DESC,
     suffix: 'SemeDocs',
-    badge: { version: '3.2.1', lang: 'en' },
+    badge: { version: releases['3.2'], lang: 'en' },
     analytics: true,
-    nav: legacyNav('/3.2', 'Version 3.2.X'),
+    // A function of the language: /3.2/<lang>/... (see docs/pilot-3.2-multilang.md).
+    nav: (lang) => legacyNav(`/3.2/${lang}`, `Version ${releases['3.2']}`),
     footer: { copyright: `Seme Framework v3.2.5 © 2014-2022. ${MADE_EN}`, updated: 'Last updated on March 8, 2022' }
   },
   'v3.3': {

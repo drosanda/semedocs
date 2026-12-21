@@ -28,7 +28,7 @@
 
       <div class="nav-bottom">
         <div class="nav-bottom-left">
-          <nuxt-link to="/3.2" class="btn">
+          <nuxt-link to="/3.2/en" class="btn">
             <i class="fa fa-chevron-left"></i>
             Version: 3.2.x
           </nuxt-link>

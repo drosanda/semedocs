@@ -25,7 +25,8 @@ CI (`.github/workflows/ci.yml`) runs all three on every pull request to `master`
 ## Structure
 Sources live in `app/` (Nuxt 4 layout); static files are in `public/`.
 
-- `app/pages/<version>/` - docs per Seme version (`3.0`-`4.0`); `app/pages/id/` is the Indonesian docs; `app/pages/issue/` for issues.
+- `app/pages/<version>/` - docs per Seme version (`3.0`-`4.0`); `app/pages/id/` is the Indonesian docs; `app/pages/issue/` for issues. **Seme 3.2 is the exception**: its content lives in `app/content/3.2/` and is served at `/3.2/<lang>/<page>` (see below).
+- `app/content/<version>/<path>.<lang>.vue` - prose + `meta` of a multilingual version; `app/content/snippets/<version>/<path>/<n>.<ext>` - shared code samples. Rendered by `pages/<version>/<lang>/[...slug].vue` through `useDocPage()` and `DocPage`. Only `3.2` so far (`data/i18n.js`).
 - `app/layouts/*.vue` - tiny wrappers that render `<DocLayout name="..."><slot /></DocLayout>`. Pages select one with `definePageMeta({ layout: 'v4-0' })` in a `<script setup>` block. Layout file names use dashes (`v4-0`), while keys in `data/layouts.js` keep the dot (`v4.0`).
 - `app/components/DocLayout.vue` - shared page shell (sidebar, footer, head/meta). Per-layout settings are in `app/data/layouts.js`.
 - `app/data/nav/*.js` - sidebar menus as data; `app/data/versions.js` holds the release number and shared "Versions" menu.
@@ -36,16 +37,16 @@ Sources live in `app/` (Nuxt 4 layout); static files are in `public/`.
 - `deploy/` - `run.sh`, `activate-release.sh` and `semedocs.service` used by `.github/workflows/deploy.yml`; setup notes in `deploy/README-deploy.md`.
 - `public/sw.js` - self-unregistering service worker that removes the old PWA worker from visitors' browsers. Keep it.
 
-## Planned refactor
-A restructure to `/<version>/<lang>/<page>` URLs with shared, language-neutral code
-snippets is planned (nothing implemented yet); see `docs/refactor-plan.md`. Until it lands,
-the structure above is still current. Meanwhile: when changing a code sample, update the
-same sample in the matching `4.0` and `id` page (and `3.1`/`3.2` if it exists there),
-and don't add pages that exist in only one of `4.0`/`id` without noting it in the PR.
+## Multilingual docs (refactor in progress)
+Seme 3.2 is the pilot of the `/<version>/<lang>/<page>` structure with shared code snippets
+(`docs/pilot-3.2-multilang.md`); the full plan for the other versions is `docs/refactor-plan.md`.
+- **3.2 page:** edit `app/content/3.2/<path>.en.vue`. Prose and `export const meta = { title, description }` only; no layout, breadcrumb, head or `<script setup>`. Link with `<DocLink to="/3.2/...">` (never hard-code `/en`), show code with `<CodeSnippet src="3.2/<path>/<n>" />` and keep the code in `app/content/snippets/3.2/...` (plain code, not HTML-escaped). Add the sidebar entry in `app/data/nav/legacy.js`.
+- **Translation:** add `<path>.id.vue` next to the English file. A language-specific code sample is `<n>.id.<ext>` beside the shared one. Missing translations fall back to English automatically.
+- **Other versions (`3.1`, `3.3`, `4.0`, `id`) are unchanged for now.** When changing a code sample there, update the same sample in the matching `4.0` and `id` page (and `3.1`/`3.2` if it exists), and don't add pages that exist in only one of `4.0`/`id` without noting it in the PR.
 
 ## Conventions
 - **New doc page:** add the `.vue` file under the right `pages/<version>/` folder, set the matching `layout`, and add a sidebar entry in the matching `app/data/nav/` file. Otherwise the page is unreachable from the menu.
-- **Code samples:** always use `<MacWindowCodeSnippet lang="php">...</MacWindowCodeSnippet>`, never raw `<pre><code>`.
+- **Code samples:** always use `<MacWindowCodeSnippet lang="php">...</MacWindowCodeSnippet>` (or `<CodeSnippet>` in `app/content/`), never raw `<pre><code>`.
 - **New layout:** add a one-line file in `app/layouts/` and its settings in `app/data/layouts.js`; do not duplicate the shell.
 - **HTML must be valid:** Vue 3 and browsers are strict. Don't put `<ul>`, `<ol>`, `<div>`, `<pre>` or another `<p>` inside a `<p>`; don't write raw `<?php` in a template (use `&#x3C;?php`). Both cause build errors or hydration mismatches.
 - **Images and assets:** put them in `public/` and reference by URL (`/img/...`), not `require()`. Use plain `<img>`, not `<amp-img>`.
@@ -54,7 +55,7 @@ and don't add pages that exist in only one of `4.0`/`id` without noting it in th
 - **Page URLs are lowercase.** A page file or sidebar link with capitals 404s on the Linux server; the unit tests catch this.
 - A new page must pass `yarn lint` and `yarn test:unit`; add an e2e test in `tests/e2e/` for new behaviour, not for every doc page.
 - Follow `.editorconfig` (indentation, line endings).
-- `@nuxt/content` and the markdown directory were removed; do not reintroduce them. Content lives in `.vue` pages.
+- `@nuxt/content` and the markdown directory were removed; do not reintroduce them. Content lives in `.vue` pages (`app/pages/`, or `app/content/` for multilingual versions).
 
 ## Don'ts
 - Don't commit `.env` or secrets; update `.env.example` when adding a variable (and document it in `readme.md`).
